@@ -1,7 +1,7 @@
 class Lerta < Formula
   desc "Statically typed language that compiles to native code through LLVM"
   homepage "https://lerta.org/"
-  version "0.1.0"
+  version "0.2.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   release = "https://github.com/lerta-lang/lerta/releases/download/v#{version}"
@@ -9,22 +9,22 @@ class Lerta < Formula
   on_macos do
     on_arm do
       url "#{release}/lerta-#{version}-macos-arm64.tar.gz"
-      sha256 "374efc5c6ef7e0f99028e08702727b46e240677875ceca7d3b5c940321ec789e"
+      sha256 "fb830b4e67c4a98fe4d31bd3804911d97238dc6a0cf050755c98cb91c19b9fa6"
     end
     on_intel do
       url "#{release}/lerta-#{version}-macos-amd64.tar.gz"
-      sha256 "571535a9938dc4abdd289016ff87532f4a5291b0b45a9e6578b2ef0d23cae1f2"
+      sha256 "d1aefd555b99e8fdd3d85f313550e8590c4b9120319365c8831d6471d79ac79e"
     end
   end
 
   on_linux do
     on_arm do
       url "#{release}/lerta-#{version}-linux-arm64.tar.gz"
-      sha256 "0e27a9b3852565f068ecebe4981ced73fc026da5f080f2751d594695a6d12a18"
+      sha256 "5b4479902f854ab07648ed3ff246864cea4d5f6090386405e299da7d0318eefd"
     end
     on_intel do
       url "#{release}/lerta-#{version}-linux-amd64.tar.gz"
-      sha256 "eae5cb3a32479a126837be2b143fbe04f233be0aa07c585b9dd47649a9fe48e1"
+      sha256 "748e791272c8afb8395058307d6205924c93e32e8b064b6bef415b1f07ca51c5"
     end
   end
 
