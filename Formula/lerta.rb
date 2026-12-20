@@ -1,7 +1,7 @@
 class Lerta < Formula
   desc "Statically typed language that compiles to native code through LLVM"
   homepage "https://lerta.org/"
-  version "0.1.0"
+  version "0.3.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   release = "https://github.com/lerta-lang/lerta/releases/download/v#{version}"
@@ -9,34 +9,34 @@ class Lerta < Formula
   on_macos do
     on_arm do
       url "#{release}/lerta-#{version}-macos-arm64.tar.gz"
-      sha256 "374efc5c6ef7e0f99028e08702727b46e240677875ceca7d3b5c940321ec789e"
+      sha256 "d0afed08cb4b964344078c449fa980d5a1b8aff8b2f4b0dd29941151d33db84c"
     end
     on_intel do
       url "#{release}/lerta-#{version}-macos-amd64.tar.gz"
-      sha256 "571535a9938dc4abdd289016ff87532f4a5291b0b45a9e6578b2ef0d23cae1f2"
+      sha256 "bd3dbc97839ff890279bdbb8a46bf520663eb0e42a53506dc0bb48803ece114f"
     end
   end
 
   on_linux do
     on_arm do
       url "#{release}/lerta-#{version}-linux-arm64.tar.gz"
-      sha256 "0e27a9b3852565f068ecebe4981ced73fc026da5f080f2751d594695a6d12a18"
+      sha256 "6e3d3ffa5ec5af3a8868fc5ef8ed63e0fb3ecf1afae86bfc7b6b061e5d385303"
     end
     on_intel do
       url "#{release}/lerta-#{version}-linux-amd64.tar.gz"
-      sha256 "eae5cb3a32479a126837be2b143fbe04f233be0aa07c585b9dd47649a9fe48e1"
+      sha256 "6e036b1d8c5ba8a6f7f513f1f3d159b0fd7d172c0cf21c3aa476bbf766c4f946"
     end
   end
 
   def install
-    bin.install "lerta"
+    prefix.install "bin", "lib"
   end
 
   def caveats
     on_linux do
       <<~EOS
-        lerta builds programs with clang (LLVM 15 or newer), GNU ld and the
-        C library's development files: install them with the system's packages.
+        lerta builds programs with its own LLVM, and needs the C library's
+        development files: install them with the system's packages.
       EOS
     end
   end
